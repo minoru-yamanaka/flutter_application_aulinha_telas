@@ -76,11 +76,16 @@ class _ProjetosPage extends State<ProjetosPage> {
                       ),
                     ),
                     Container(
-                      color: Colors.red,
-
+                      // color: Colors.red,
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           ElevatedButton(
+                            style: ButtonStyle(
+                              backgroundColor: WidgetStatePropertyAll(
+                                Colors.orange,
+                              ),
+                            ),
                             onPressed: () {},
                             child: Text("Ver Projeto"),
                           ),
