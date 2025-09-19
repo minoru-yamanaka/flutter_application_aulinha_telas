@@ -75,13 +75,17 @@ class _ProjetosPage extends State<ProjetosPage> {
                         ),
                       ),
                     ),
-                    Row(
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {},
-                          child: Text("Ver Projeto"),
-                        ),
-                      ],
+                    Container(
+                      color: Colors.red,
+
+                      child: Row(
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {},
+                            child: Text("Ver Projeto"),
+                          ),
+                        ],
+                      ),
                     ),
                     // button
                   ],
