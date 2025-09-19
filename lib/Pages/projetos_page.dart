@@ -1,0 +1,96 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_aulinha_telas/Config/app_colors.dart';
+import 'package:flutter_application_aulinha_telas/Config/app_text_style.dart';
+
+class ProjetosPage extends StatefulWidget {
+  const ProjetosPage({super.key});
+
+  @override
+  State<ProjetosPage> createState() => _ProjetosPage();
+}
+
+class _ProjetosPage extends State<ProjetosPage> {
+  @override
+  Widget build(BuildContext context) {
+    // return const Placeholder();
+    return Scaffold(
+      //corpo
+      backgroundColor: AppColors.backgroundColorPages,
+      appBar: AppBar(
+        title: Text("Meus projetos", style: AppTextStyle.titleAppBar),
+        // style: TextStyle(
+        //   fontSize: 27,
+        //   fontWeight: FontWeight.bold,
+        //   letterSpacing: -1,
+      ),
+      body: Padding(
+        //card
+        padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 30.0),
+        child: Column(
+          children: [
+            Text(
+              "Efeito borboleta",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+                color: Colors.blueGrey,
+              ),
+            ),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10.0,
+                  vertical: 10.0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.folder_copy,
+                            size: 30,
+                            color: Colors.orange,
+                          ),
+                          SizedBox(width: 14),
+                          Text(
+                            "App de notas",
+                            style: AppTextStyle.titleAppBar.copyWith(
+                              fontSize: 20,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // texto
+                    Padding(
+                      padding: EdgeInsets.only(left: 25, right: 25, top: 15),
+                      child: Text(
+                        "Aplicativo para gerenciamento de notas para os alunos do Senac",
+                        style: AppTextStyle.subtitlePages.copyWith(
+                          fontSize: 16,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {},
+                          child: Text("Ver Projeto"),
+                        ),
+                      ],
+                    ),
+                    // button
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
