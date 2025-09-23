@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_aulinha_telas/Config/app_colors.dart';
 import 'package:flutter_application_aulinha_telas/Config/app_text_style.dart';
+import 'package:flutter_application_aulinha_telas/Controllers/projects_controller.dart';
+import 'package:flutter_application_aulinha_telas/Widgets/project_cards.dart';
 
 class ProjetosPage extends StatefulWidget {
   const ProjetosPage({super.key});
@@ -10,6 +12,8 @@ class ProjetosPage extends StatefulWidget {
 }
 
 class _ProjetosPage extends State<ProjetosPage> {
+  ProjectsController projectsController = ProjectsController();
+
   @override
   Widget build(BuildContext context) {
     // return const Placeholder();
@@ -26,78 +30,39 @@ class _ProjetosPage extends State<ProjetosPage> {
       body: Padding(
         //card
         padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 30.0),
-        child: Column(
-          children: [
-            Text(
-              "Efeito borboleta",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w500,
-                color: Colors.blueGrey,
-              ),
-            ),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10.0,
-                  vertical: 10.0,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.folder_copy,
-                            size: 30,
-                            color: Colors.orange,
-                          ),
-                          SizedBox(width: 14),
-                          Text(
-                            "App de notas",
-                            style: AppTextStyle.titleAppBar.copyWith(
-                              fontSize: 20,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    // texto
-                    Padding(
-                      padding: EdgeInsets.only(left: 25, right: 25, top: 15),
-                      child: Text(
-                        "Aplicativo para gerenciamento de notas para os alunos do Senac",
-                        style: AppTextStyle.subtitlePages.copyWith(
-                          fontSize: 16,
-                          color: Colors.grey,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      // color: Colors.red,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          ElevatedButton(
-                            style: ButtonStyle(
-                              backgroundColor: WidgetStatePropertyAll(
-                                Colors.orange,
-                              ),
-                            ),
-                            onPressed: () {},
-                            child: Text("Ver Projeto"),
-                          ),
-                        ],
-                      ),
-                    ),
-                    // button
-                  ],
-                ),
-              ),
-            ),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Text("Efeito borboleta", style: AppTextStyle.subtitlePages),
+              ...projectsController.listaCards.map((card) {
+                return ProjectCards(
+                  iconeCard: card["icone"],
+                  tituloCard: card["titulo"],
+                  descricaoCard: card["descricao"],
+                  tituloBotao: card["tituloBotao"],
+                  funcao: card["funcao"],
+                );
+              }),
+
+              // ProjectCards(
+              //   iconeCard: Icons.folder,
+              //   tituloCard: "App de notas",
+              //   descricaoCard: "Veja as notas dos alunos do Senac ",
+              //   tituloBotao: "Ver notas ",
+              //   funcao: () {
+              //     print("teste");
+              //   },
+              // ),
+
+              // ProjectCards(
+              //   iconeCard: Icons.settings,
+              //   tituloCard: "Configuração",
+              //   descricaoCard: "configure os itens do seu perfi ",
+              //   tituloBotao: "Configurar",
+              //   funcao: () {},
+              // ),
+            ],
+          ),
         ),
       ),
     );
